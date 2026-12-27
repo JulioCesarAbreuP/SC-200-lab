@@ -16,3 +16,5 @@ AppRequests
 
 Lectura SOC:
 - A diferencia de summarize, preserva la granularidad evento a evento para correlación.
+
+<!-- module-summary: 2 md, 2 kql, 2 assets -->
