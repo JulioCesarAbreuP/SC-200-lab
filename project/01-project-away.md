@@ -16,3 +16,5 @@ AppRequests
 
 Lectura SOC:
 - Útil para reducir ruido en paneles o exportaciones de triage sin perder el contexto temporal.
+
+<!-- module-summary: 2 md, 2 kql, 2 assets -->
