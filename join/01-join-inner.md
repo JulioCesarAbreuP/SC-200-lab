@@ -17,3 +17,5 @@ MARCOS_ROJOS:
 - [1] Clave de cruce; [2] Filas coincidentes; [3] Conteo resultante.
 
 > **Nota de trazabilidad:** La captura en ssets/ corresponde a la evidencia inicial de laboratorio (Log Analytics Demo). La consulta .kql está adaptada a esquemas SOC de Microsoft Sentinel / Defender XDR.
+
+<!-- module-summary: 8 md, 8 kql, 8 assets -->
