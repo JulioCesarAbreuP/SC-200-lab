@@ -17,3 +17,5 @@ union isfuzzy=true Err500, Err403
 
 Lectura SOC:
 - Usa isfuzzy=true cuando las fuentes puedan no compartir exactamente las mismas columnas.
+
+<!-- module-summary: 2 md, 2 kql, 2 assets -->
