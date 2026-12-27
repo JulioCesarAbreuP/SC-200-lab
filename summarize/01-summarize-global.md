@@ -16,3 +16,5 @@ AppRequests
 
 Lectura SOC:
 - Sirve para KPIs ejecutivos o validación rápida de ingesta.
+
+<!-- module-summary: 3 md, 3 kql, 3 assets -->
