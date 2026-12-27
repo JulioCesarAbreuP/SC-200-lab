@@ -16,3 +16,5 @@ AppRequests
 
 Lectura SOC:
 - Equivalente a limit. Úsalo para explorar campos sin el coste de ordenar toda la tabla.
+
+<!-- module-summary: 2 md, 2 kql, 2 assets -->
