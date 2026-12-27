@@ -1,4 +1,9 @@
-let Err500 = AppRequests | where TimeGenerated > ago(24h) | where ResultCode == "500";
-let Err403 = AppRequests | where TimeGenerated > ago(24h) | where ResultCode == "403";
-union isfuzzy=true Err500, Err403
-| summarize Total = count() by ResultCode, ClientCountryOrRegion
+// 02-union-withsource
+let Fallos500 = AppRequests
+| where TimeGenerated > ago(24h)
+| where ResultCode == "500";
+let Fallos404 = AppRequests
+| where TimeGenerated > ago(24h)
+| where ResultCode == "404";
+union withsource=OrigenTabla isfuzzy=true Fallos500, Fallos404
+| summarize Total = count() by OrigenTabla, ClientCountryOrRegion
