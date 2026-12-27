@@ -32,3 +32,5 @@ MARCOS_ROJOS:
 - [5] project + take 10 -> reduce ancho de salida y muestra acotada.
 - [6] Ráfaga en ~1,2 s -> patrón compatible con escaneo o fuerza bruta.
 - [7] Códigos 404 -> confirma rutas inexistentes / reconocimiento.
+
+<!-- module-summary: 1 md, 1 kql, 1 assets -->
