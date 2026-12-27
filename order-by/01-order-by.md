@@ -18,3 +18,5 @@ AppRequests
 
 Lectura SOC:
 - A diferencia de take solo, garantiza orden determinista para priorizar latencias extremas o empates.
+
+<!-- module-summary: 2 md, 2 kql, 2 assets -->
