@@ -1,0 +1,5 @@
+AppRequests
+| where TimeGenerated > ago(24h)
+| where ResultCode != "200"
+| order by DurationMs desc, TimeGenerated desc
+| take 25

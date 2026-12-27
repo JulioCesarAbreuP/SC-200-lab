@@ -1,0 +1,10 @@
+let KnownHosts = Heartbeat
+| where TimeGenerated > ago(24h)
+| distinct Computer;
+KnownHosts
+| join kind=rightanti (
+    CommonSecurityLog
+    | where TimeGenerated > ago(24h)
+    | distinct DeviceName
+) on $left.Computer == $right.DeviceName
+| project UnmanagedDevice = DeviceName

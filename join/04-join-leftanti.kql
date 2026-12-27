@@ -1,0 +1,9 @@
+let MfaAudit = AuditLogs
+| where TimeGenerated > ago(24h)
+| where OperationName has "MFA"
+| distinct UserPrincipalName = tostring(InitiatedBy.user.userPrincipalName);
+IdentityInfo
+| where TimeGenerated > ago(7d)
+| where isnotempty(UserPrincipalName)
+| join kind=leftanti MfaAudit on UserPrincipalName
+| project UserPrincipalName, Department, JobTitle

@@ -1,0 +1,9 @@
+let Signins = SigninLogs
+| where TimeGenerated > ago(24h)
+| summarize SigninEvents = count() by UserPrincipalName;
+let Audits = AuditLogs
+| where TimeGenerated > ago(24h)
+| summarize AuditEvents = count() by UserPrincipalName = tostring(InitiatedBy.user.userPrincipalName);
+Signins
+| join kind=fullouter Audits on UserPrincipalName
+| project UserPrincipalName, UserPrincipalName1, SigninEvents, AuditEvents

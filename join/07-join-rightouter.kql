@@ -1,0 +1,11 @@
+let Approved = AuditLogs
+| where TimeGenerated > ago(24h)
+| where Result == "success"
+| summarize ApprovedCount = count() by CorrelationId;
+Approved
+| join kind=rightouter (
+    AuditLogs
+    | where TimeGenerated > ago(24h)
+    | project TimeGenerated, OperationName, CorrelationId, Result
+) on CorrelationId
+| project TimeGenerated, OperationName, CorrelationId, Result, ApprovedCount

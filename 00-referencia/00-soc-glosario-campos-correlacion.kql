@@ -1,0 +1,11 @@
+// Normalizacion tipica de claves antes de correlacionar en SOC (SC-200)
+let SigninKeys = SigninLogs
+| where TimeGenerated > ago(24h)
+| where isnotempty(UserPrincipalName)
+| extend KeyUser = tolower(trim(" ", tostring(UserPrincipalName)))
+| distinct KeyUser, IPAddress;
+AuditLogs
+| where TimeGenerated > ago(24h)
+| extend KeyUser = tolower(trim(" ", tostring(InitiatedBy.user.userPrincipalName)))
+| where isnotempty(KeyUser)
+| join kind=leftouter SigninKeys on KeyUser

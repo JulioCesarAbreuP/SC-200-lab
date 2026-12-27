@@ -1,0 +1,8 @@
+let ActiveDevices = SecurityAlert
+| where TimeGenerated > ago(24h)
+| distinct DeviceId;
+DeviceProcessEvents
+| where TimeGenerated > ago(24h)
+| where FileName in~ ("powershell.exe", "cmd.exe", "mshta.exe")
+| join kind=leftsemi ActiveDevices on DeviceId
+| project TimeGenerated, DeviceName, AccountName, ProcessCommandLine

@@ -1,0 +1,7 @@
+// Patron de rendimiento KQL (SC-200): filtrar tiempo y terminos indexados primero
+DeviceProcessEvents
+| where TimeGenerated > ago(24h)
+| where FileName in~ ("powershell.exe", "cmd.exe", "mshta.exe")
+| where ProcessCommandLine has "-enc" or ProcessCommandLine has "FromBase64String"
+| project TimeGenerated, DeviceName, AccountName, FileName, ProcessCommandLine
+| summarize ExecCount = count() by DeviceName, AccountName, FileName

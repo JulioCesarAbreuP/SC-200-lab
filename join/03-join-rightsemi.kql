@@ -1,0 +1,10 @@
+let Outbound = DeviceNetworkEvents
+| where TimeGenerated > ago(24h)
+| where RemoteIPType == "Public"
+| distinct DeviceId;
+Outbound
+| join kind=rightsemi (
+    SecurityAlert
+    | where TimeGenerated > ago(24h)
+) on DeviceId
+| project TimeGenerated, AlertName, AlertSeverity, DeviceId

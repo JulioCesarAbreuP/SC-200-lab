@@ -1,0 +1,11 @@
+let Failed = SigninLogs
+| where TimeGenerated > ago(24h)
+| where ResultType != "0"
+| summarize Fails = count() by UserPrincipalName, IPAddress;
+let Success = SigninLogs
+| where TimeGenerated > ago(24h)
+| where ResultType == "0"
+| summarize Successes = count() by UserPrincipalName, IPAddress;
+Failed
+| join kind=inner Success on UserPrincipalName, IPAddress
+| project UserPrincipalName, IPAddress, Fails, Successes

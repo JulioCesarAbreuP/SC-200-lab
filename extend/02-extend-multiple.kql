@@ -1,0 +1,3 @@
+AppRequests
+| where TimeGenerated > ago(24h)
+| extend EsError = ResultCode != "200"

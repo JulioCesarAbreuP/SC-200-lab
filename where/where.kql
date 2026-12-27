@@ -1,0 +1,7 @@
+AppRequests
+| where TimeGenerated > ago(24h)
+| where ResultCode != "200"
+| where Name has "login"
+| where ClientIP != "127.0.0.1" and ClientIP != "::1"
+| project TimeGenerated, Name, ResultCode, ClientIP, DurationMs
+| take 10

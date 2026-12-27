@@ -1,0 +1,4 @@
+let Err500 = AppRequests | where TimeGenerated > ago(24h) | where ResultCode == "500";
+let Err403 = AppRequests | where TimeGenerated > ago(24h) | where ResultCode == "403";
+union isfuzzy=true Err500, Err403
+| summarize Total = count() by ResultCode, ClientCountryOrRegion

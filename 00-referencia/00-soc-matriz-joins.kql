@@ -1,0 +1,2 @@
+// Ficha de referencia SC-200 - Matriz de joins en SOC (no es una consulta unica ejecutable)
+// Ver casos concretos en ../join/01-join-inner.kql .. ../join/08-join-fullouter.kql

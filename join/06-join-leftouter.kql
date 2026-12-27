@@ -1,0 +1,7 @@
+let Alerts = SecurityAlert
+| where TimeGenerated > ago(24h)
+| summarize AlertCount = count(), MaxSeverity = max(AlertSeverity) by SystemAlertId;
+SecurityIncident
+| where TimeGenerated > ago(24h)
+| join kind=leftouter Alerts on $left.IncidentName == $right.SystemAlertId
+| project IncidentNumber, Title, Severity, Status, AlertCount, MaxSeverity
