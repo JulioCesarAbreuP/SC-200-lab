@@ -34,3 +34,5 @@ MARCOS_ROJOS:
 - [1] Bloque izquierdo -> orden de tuberia KQL y poda temprana.
 - [2] Bloque derecho -> tablas base, campos criticos y eje TimeGenerated.
 - [3] Franja inferior -> reglas de rendimiento y triage SOC.
+
+<!-- module-summary: 5 md, 5 kql, 2 assets -->
